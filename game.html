@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гра - Глибина</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/header.js" defer></script>
+  <script src="js/game.js" defer></script>
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        Глибина
+      </a>
+      <nav aria-label="Головне меню">
+        <ul class="menu">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="game.html" aria-current="page">Грати</a></li>
+          <li><a href="/app/warmup">Розминка</a></li>
+          <li><a href="/app/questions">Питання</a></li>
+          <li><a href="rules.html">Правила</a></li>
+          <li><a href="/leaders">Лідери</a></li>
+        </ul>
+      </nav>
+      <a href="login.html" class="btn btn-outline login-btn">Увійти</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="game-top">
+      <label for="category">Категорія:</label>
+      <select id="category" name="category">
+        <option value="all">Усі категорії</option>
+        <option value="math">Математика</option>
+        <option value="physics">Фізика</option>
+        <option value="chemistry">Хімія</option>
+        <option value="it">Інформатика</option>
+      </select>
+
+      <label for="mode" class="mode-label">Режим:</label>
+      <select id="mode" name="mode">
+        <option value="game">Гра</option>
+        <option value="training">Тренування</option>
+      </select>
+
+      <p class="game-status">Питання <span id="question-number">1</span> з <span id="question-total">5</span> · Глибина: <span id="depth">0</span> м</p>
+    </div>
+
+
+    <!-- питання -->
+
+
+    <article class="question-card">
+      <span id="category-tag" class="category-tag">Хімія</span>
+      <span id="timer" class="timer" aria-live="polite">0:20</span>
+      <h1 id="question-text">Завантаження…</h1>
+      <form id="answer-form" class="answer-form" action="#" novalidate>
+        <input type="text" id="answer" name="answer" placeholder="Ваша відповідь…" aria-label="Ваша відповідь" autocomplete="off">
+        <button type="submit" id="answer-btn" class="btn">Відповісти</button>
+        <p id="answer-error" class="form-error" role="alert"></p>
+      </form>
+    </article>
+
+
+    <!-- результат -->
+
+
+    <section id="result" class="result-box" hidden>
+      <h2>Результат</h2>
+      <p id="result-text"></p>
+      <p id="result-points" class="points"></p>
+      <h3 id="stats-title">Найчастіші відповіді</h3>
+      <ul id="answer-stats" class="answer-stats"></ul>
+      <button type="button" id="next-btn" class="btn">Наступне питання</button>
+    </section>
+
+    <section class="comments result-box">
+      <h2>Коментарі до питання (<span id="comment-count">0</span>)</h2>
+      <ul id="comment-list" class="comment-list"></ul>
+      <button type="button" id="more-comments" class="btn btn-outline" hidden>Показати ще</button>
+      <form id="comment-form" class="comment-form" action="#">
+        <textarea id="comment-text" name="comment" rows="3" placeholder="Написати коментар…" aria-label="Текст коментаря"></textarea>
+        <button type="submit" class="btn">Надіслати</button>
+      </form>
+      <p id="comment-note" class="note" role="alert"></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="rules.html#about">Про проєкт</a>
+      <a href="files/pravyla.pdf" download>Правила (PDF)</a>
+      <a href="mailto:info@hlybyna.example">Контакти</a>
+      <p class="copy">© 2026 «Глибина». Навчальний проєкт</p>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" aria-label="Нагору">↑</a>
+</body>
+</html>

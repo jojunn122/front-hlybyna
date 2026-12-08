@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Правила - Глибина</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/header.js" defer></script>
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        Глибина
+      </a>
+      <nav aria-label="Головне меню">
+        <ul class="menu">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="game.html">Грати</a></li>
+          <li><a href="/app/warmup">Розминка</a></li>
+          <li><a href="/app/questions">Питання</a></li>
+          <li><a href="rules.html" aria-current="page">Правила</a></li>
+          <li><a href="/leaders">Лідери</a></li>
+        </ul>
+      </nav>
+      <a href="login.html" class="btn btn-outline login-btn">Увійти</a>
+    </div>
+  </header>
+
+  <main class="container text-page">
+
+    <h1>Правила гри</h1>
+
+    <section>
+      <img src="img/icon-timer.svg" alt="" width="64" height="64" class="float-left">
+      <p>«Глибина» - це вікторина, де виграє не той, хто відповів швидше,
+         а той, хто згадав відповідь, яку не назвали інші. Кожне питання має
+         багато правильних відповідей, і за кожну з них ви отримуєте метри
+         «занурення». Чим рідша відповідь, тим більше метрів.</p>
+
+      <h2>Основні правила</h2>
+      <ul class="rules-list">
+        <li>Раунд складається з 5 випадкових питань.</li>
+        <li>На кожну відповідь дається 20 секунд.</li>
+        <li>Зараховується будь-яка правильна відповідь, регістр літер не важливий.</li>
+        <li>Неправильна відповідь або вичерпаний час - 0 метрів.</li>
+        <li>Зберігати результати і писати коментарі можуть лише зареєстровані гравці.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Скільки метрів дає відповідь</h2>
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th scope="col">Скільки гравців дали таку відповідь</th>
+            <th scope="col">Метри</th>
+            <th scope="col">Приклад</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>більше 30%</td><td>10 м</td><td>залізо</td></tr>
+          <tr><td>від 10% до 30%</td><td>30 м</td><td>мідь</td></tr>
+          <tr><td>від 3% до 10%</td><td>60 м</td><td>вольфрам</td></tr>
+          <tr><td>менше 3%</td><td>90 м</td><td>гафній</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Категорії</h2>
+      <img src="img/icon-depth.svg" alt="" width="64" height="64" class="float-right">
+      <p>Кожна категорія відповідає своїй глибині океану. Можна грати однією
+         категорією або всіма одразу.</p>
+      <ul>
+        <li><strong>Математика</strong> - числа, фігури, теореми.</li>
+        <li><strong>Фізика</strong> - одиниці вимірювання, закони, частинки.</li>
+        <li><strong>Хімія</strong> - елементи, сполуки, реакції.</li>
+        <li><strong>Інформатика</strong> - мови програмування, алгоритми, структури даних.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Завантажити правила</h2>
+      <p>Правила гри у форматі PDF: <a href="files/pravyla.pdf" download>pravyla.pdf</a></p>
+    </section>
+
+    <section id="about">
+      <h2>Про проєкт</h2>
+      <p>«Глибина» - навчальний проєкт з дисципліни «Веб-технології».
+         Мета - зробити гру, яка допомагає повторювати STEM-предмети
+         і заохочує згадувати менш очевидні відповіді.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="rules.html#about">Про проєкт</a>
+      <a href="files/pravyla.pdf" download>Правила (PDF)</a>
+      <a href="mailto:info@hlybyna.example">Контакти</a>
+      <p class="copy">© 2026 «Глибина». Навчальний проєкт</p>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" aria-label="Нагору">↑</a>
+</body>
+</html>

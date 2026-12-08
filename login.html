@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вхід і реєстрація - Глибина</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/header.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        Глибина
+      </a>
+      <nav aria-label="Головне меню">
+        <ul class="menu">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="game.html">Грати</a></li>
+          <li><a href="/app/warmup">Розминка</a></li>
+          <li><a href="/app/questions">Питання</a></li>
+          <li><a href="rules.html">Правила</a></li>
+          <li><a href="/leaders">Лідери</a></li>
+        </ul>
+      </nav>
+      <a href="login.html" class="btn btn-outline login-btn" aria-current="page">Увійти</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="two-columns">
+
+
+      <!-- вхід -->
+
+
+      <section class="form-box" id="login">
+        <h1>Вхід</h1>
+        <form id="login-form" action="/login" method="post" novalidate>
+          <label for="login-name">Ім'я користувача або email</label>
+          <input type="text" id="login-name" name="login" required>
+          <p id="login-name-error" class="field-error"></p>
+
+          <label for="login-password">Пароль</label>
+          <input type="password" id="login-password" name="password" required>
+
+          <label class="checkbox">
+            <input type="checkbox" name="remember"> Запам'ятати мене
+          </label>
+
+          <p id="login-error" class="form-error" role="alert"></p>
+
+          <button type="submit" class="btn">Увійти</button>
+        </form>
+        <p class="note">Немає акаунта? Заповніть форму реєстрації.</p>
+      </section>
+
+
+      <!-- реєстрація -->
+
+
+      <section class="form-box" id="register">
+        <h1>Реєстрація</h1>
+        <form id="register-form" action="/register" method="post" novalidate>
+          <label for="reg-name" class="required">Ім'я користувача</label>
+          <input type="text" id="reg-name" name="username" minlength="3" maxlength="20" required>
+          <p id="reg-name-error" class="field-error"></p>
+
+          <label for="reg-email" class="required">Email</label>
+          <input type="email" id="reg-email" name="email" required>
+          <p id="reg-email-error" class="field-error"></p>
+
+          <label for="reg-password" class="required">Пароль</label>
+          <input type="password" id="reg-password" name="password" minlength="6" required>
+          <p id="reg-password-error" class="field-error"></p>
+
+          <label for="reg-password2" class="required">Повторіть пароль</label>
+          <input type="password" id="reg-password2" name="password2" minlength="6" required>
+          <p id="reg-password2-error" class="field-error"></p>
+
+          <label for="reg-field">Улюблена категорія</label>
+          <select id="reg-field" name="field">
+            <option value="math">Математика</option>
+            <option value="physics">Фізика</option>
+            <option value="chemistry">Хімія</option>
+            <option value="it">Інформатика</option>
+          </select>
+
+          <label class="checkbox">
+            <input type="checkbox" id="reg-agree" name="agree" required> Погоджуюсь з <a href="rules.html">правилами сайту</a>
+          </label>
+
+          <p id="register-message" class="form-error" role="alert"></p>
+
+          <button type="reset" class="btn btn-outline">Очистити</button>
+          <button type="submit" class="btn">Зареєструватися</button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="rules.html#about">Про проєкт</a>
+      <a href="files/pravyla.pdf" download>Правила (PDF)</a>
+      <a href="mailto:info@hlybyna.example">Контакти</a>
+      <p class="copy">© 2026 «Глибина». Навчальний проєкт</p>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" aria-label="Нагору">↑</a>
+</body>
+</html>

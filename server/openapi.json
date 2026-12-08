@@ -1,0 +1,644 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Глибина API",
+    "version": "1.1.0",
+    "description": "REST API навчального сайту «Глибина». Запити, що потребують входу, використовують cookie sid, яку сервер ставить після POST /login. Розділ «Адмін» - звичайні HTML-форми адмін-панелі (не JSON), вони працюють лише для користувача з роллю admin."
+  },
+  "servers": [
+    {
+      "url": "/api"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Користувач"
+    },
+    {
+      "name": "Питання"
+    },
+    {
+      "name": "Коментарі"
+    },
+    {
+      "name": "Гра"
+    },
+    {
+      "name": "Лідери"
+    },
+    {
+      "name": "Адмін",
+      "description": "Дії адмін-панелі /admin. Відповідь - перенаправлення (302) назад на /admin. Не адміністратор отримує 403."
+    }
+  ],
+  "paths": {
+    "/me": {
+      "get": {
+        "tags": [
+          "Користувач"
+        ],
+        "summary": "Хто зараз увійшов",
+        "responses": {
+          "200": {
+            "description": "Логін користувача",
+            "content": {
+              "application/json": {
+                "example": {
+                  "login": "test1",
+                  "role": "user"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
+    "/questions": {
+      "get": {
+        "tags": [
+          "Питання"
+        ],
+        "summary": "Список питань (без відповідей)",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Category"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Масив питань",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "id": 1,
+                    "category": "chemistry",
+                    "text": "Назвіть хімічний елемент, який є металом",
+                    "comments": 7
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/questions/{id}": {
+      "get": {
+        "tags": [
+          "Питання"
+        ],
+        "summary": "Питання і статистика відповідей",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/QuestionId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Питання з відсотками відповідей",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 2,
+                  "category": "chemistry",
+                  "text": "Назвіть інертний (благородний) газ",
+                  "answers": [
+                    {
+                      "answer": "гелій",
+                      "percent": 32
+                    },
+                    {
+                      "answer": "неон",
+                      "percent": 25
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/questions/{id}/comments": {
+      "get": {
+        "tags": [
+          "Коментарі"
+        ],
+        "summary": "Коментарі до питання порціями по 3 (нові зверху)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/QuestionId"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сторінка коментарів",
+            "content": {
+              "application/json": {
+                "example": {
+                  "comments": [
+                    {
+                      "id": 7,
+                      "questionId": 1,
+                      "login": "nano_nina",
+                      "text": "Вольфрам дав 60 метрів",
+                      "date": "2026-12-02T12:00:00.000Z"
+                    }
+                  ],
+                  "page": 1,
+                  "total": 7,
+                  "hasMore": true
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Коментарі"
+        ],
+        "summary": "Додати коментар (потрібен вхід)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/QuestionId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                }
+              },
+              "example": {
+                "text": "Цікаве питання!"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Створений коментар"
+          },
+          "400": {
+            "description": "Порожній або задовгий текст"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/rounds": {
+      "post": {
+        "tags": [
+          "Гра"
+        ],
+        "summary": "Почати раунд: сервер вибирає до 5 випадкових питань",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/Category"
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "all"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "example": {
+                "category": "chemistry"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Id раунду і питання",
+            "content": {
+              "application/json": {
+                "example": {
+                  "roundId": "5f0c…",
+                  "questions": [
+                    {
+                      "id": 1,
+                      "category": "chemistry",
+                      "text": "Назвіть хімічний елемент, який є металом"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Невідома категорія"
+          }
+        }
+      }
+    },
+    "/rounds/{roundId}/answers": {
+      "post": {
+        "tags": [
+          "Гра"
+        ],
+        "summary": "Відповісти на питання раунду. Метри рахує сервер",
+        "description": "Порожня відповідь означає, що вийшов час. Після останнього питання раунд завершується, і якщо користувач увійшов - результат зберігається в історії.",
+        "parameters": [
+          {
+            "name": "roundId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "questionId",
+                  "answer"
+                ],
+                "properties": {
+                  "questionId": {
+                    "type": "integer"
+                  },
+                  "answer": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "questionId": 1,
+                "answer": "гафній"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Результат відповіді",
+            "content": {
+              "application/json": {
+                "example": {
+                  "correct": true,
+                  "answer": "гафній",
+                  "percent": 1,
+                  "meters": 90,
+                  "depth": 150,
+                  "top": [
+                    {
+                      "answer": "залізо",
+                      "percent": 34
+                    }
+                  ],
+                  "finished": false,
+                  "saved": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Питання немає в цьому раунді"
+          },
+          "404": {
+            "description": "Раунд не знайдено"
+          },
+          "409": {
+            "description": "На це питання вже відповіли"
+          }
+        }
+      }
+    },
+    "/leaders": {
+      "get": {
+        "tags": [
+          "Лідери"
+        ],
+        "summary": "Таблиця лідерів: JSON або готові рядки таблиці HTML",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "html"
+              ],
+              "default": "json"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Лідери",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "rank": 1,
+                    "login": "quark",
+                    "games": 7,
+                    "depth": 1360
+                  }
+                ]
+              },
+              "text/html": {
+                "example": "<tr><td>1</td><td>quark</td><td>1360 м</td></tr>"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin": {
+      "get": {
+        "tags": [
+          "Адмін"
+        ],
+        "servers": [
+          {
+            "url": "/"
+          }
+        ],
+        "summary": "Сторінка адмін-панелі (HTML, React SSR)",
+        "responses": {
+          "200": {
+            "description": "HTML-сторінка панелі",
+            "content": {
+              "text/html": {}
+            }
+          },
+          "302": {
+            "description": "Не увійшов - перенаправлення на /login.html"
+          },
+          "403": {
+            "description": "Користувач увійшов, але не адміністратор"
+          }
+        }
+      }
+    },
+    "/admin/questions": {
+      "post": {
+        "tags": [
+          "Адмін"
+        ],
+        "servers": [
+          {
+            "url": "/"
+          }
+        ],
+        "summary": "Додати питання",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "category",
+                  "text",
+                  "answers"
+                ],
+                "properties": {
+                  "category": {
+                    "$ref": "#/components/schemas/Category"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "answers": {
+                    "type": "string",
+                    "description": "Правильні відповіді через кому, крапку з комою або з нового рядка"
+                  }
+                }
+              },
+              "example": {
+                "category": "physics",
+                "text": "Назвіть планету Сонячної системи",
+                "answers": "земля, марс, юпітер"
+              }
+            }
+          }
+        },
+        "responses": {
+          "302": {
+            "description": "/admin?done=question-added або done=bad-question"
+          },
+          "403": {
+            "description": "Користувач увійшов, але не адміністратор"
+          }
+        }
+      }
+    },
+    "/admin/questions/{id}/delete": {
+      "post": {
+        "tags": [
+          "Адмін"
+        ],
+        "servers": [
+          {
+            "url": "/"
+          }
+        ],
+        "summary": "Видалити питання разом з коментарями",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "/admin?done=question-deleted"
+          },
+          "403": {
+            "description": "Користувач увійшов, але не адміністратор"
+          }
+        }
+      }
+    },
+    "/admin/comments/{id}/delete": {
+      "post": {
+        "tags": [
+          "Адмін"
+        ],
+        "servers": [
+          {
+            "url": "/"
+          }
+        ],
+        "summary": "Видалити коментар",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "/admin?done=comment-deleted"
+          },
+          "403": {
+            "description": "Користувач увійшов, але не адміністратор"
+          }
+        }
+      }
+    },
+    "/admin/users/{login}/delete": {
+      "post": {
+        "tags": [
+          "Адмін"
+        ],
+        "servers": [
+          {
+            "url": "/"
+          }
+        ],
+        "summary": "Видалити користувача з його іграми та коментарями (крім адміністратора)",
+        "parameters": [
+          {
+            "name": "login",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "/admin?done=user-deleted або done=cant-delete"
+          },
+          "403": {
+            "description": "Користувач увійшов, але не адміністратор"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Category": {
+        "type": "string",
+        "enum": [
+          "math",
+          "physics",
+          "chemistry",
+          "it"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "parameters": {
+      "QuestionId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer"
+        }
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Потрібно увійти",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Не знайдено",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  }
+}

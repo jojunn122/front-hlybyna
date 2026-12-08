@@ -1,0 +1,34 @@
+[
+  {
+    "login": "admin",
+    "email": "admin@hlybyna.example",
+    "passwordHash": "$2b$10$60NUv2lBD0eem1icqLbte.4TJI.I66m5Zh0j.hcYmcHzacTY4D7Ke",
+    "field": "chemistry",
+    "role": "admin",
+    "createdAt": "2026-11-12T10:00:00.000Z"
+  },
+  {
+    "login": "dmytro",
+    "email": "dmytro@hlybyna.example",
+    "passwordHash": "$2b$10$ErXjRgzXXGEHhXRxbrypGOKW/qBRLJm.8B2Je7W4Yd1kaAwYhWFje",
+    "field": "math",
+    "role": "user",
+    "createdAt": "2026-11-12T14:30:00.000Z"
+  },
+  {
+    "login": "test1",
+    "email": "test1@hlybyna.example",
+    "passwordHash": "$2b$10$yH/fFwMrT8Nk6ul3igTaS.hF8AWfFs3yCwIx3SfsQGU4RX1cNDHO2",
+    "field": "it",
+    "role": "user",
+    "createdAt": "2026-11-12T18:15:00.000Z"
+  },
+  {
+    "login": "test2",
+    "email": "test2@hlybyna.example",
+    "passwordHash": "$2b$10$k4GVLliNDiVaVdDTnW3xj.thaYanA2J4ioTPHWk3sLKGbpEWHrTxa",
+    "field": "it",
+    "role": "user",
+    "createdAt": "2026-11-19T11:40:00.000Z"
+  }
+]

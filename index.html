@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Глибина - STEM-вікторина</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/header.js" defer></script>
+  <script src="js/index.js" defer></script>
+</head>
+<body id="top">
+
+
+  <!-- шапка -->
+
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        Глибина
+      </a>
+      <nav aria-label="Головне меню">
+        <ul class="menu">
+          <li><a href="index.html" aria-current="page">Головна</a></li>
+          <li><a href="game.html">Грати</a></li>
+          <li><a href="/app/warmup">Розминка</a></li>
+          <li><a href="/app/questions">Питання</a></li>
+          <li><a href="rules.html">Правила</a></li>
+          <li><a href="/leaders">Лідери</a></li>
+        </ul>
+      </nav>
+      <a href="login.html" class="btn btn-outline login-btn">Увійти</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <img src="img/depth-scale.jpg" alt="Шкала глибини океану від 0 до 11000 метрів і батискаф, що занурюється" class="hero-img" width="360" height="300">
+      <h1>Назви те, чого не назвуть інші</h1>
+      <p>STEM-вікторина, де очки дають за <strong>рідкісні</strong> правильні відповіді.
+         Чим рідша відповідь - тим глибше ти занурюєшся.</p>
+      <p>
+        <a href="game.html" class="btn">Почати занурення</a>
+        <a href="rules.html" class="btn btn-outline">Як грати?</a>
+      </p>
+      <p class="note">Без реєстрації. Щоб зберігати історію ігор - увійди в акаунт.</p>
+    </section>
+
+
+    <!-- карта посилань -->
+
+
+    <section class="depths">
+      <h2>Обери глибину</h2>
+      <p>Натисни на зону океану, щоб грати питаннями з цієї категорії.</p>
+      <img src="img/ocean-map.svg" alt="Зони океану за категоріями" usemap="#ocean" width="800" height="320" class="ocean-map">
+      <map name="ocean">
+        <area shape="rect" coords="0,0,800,80"    href="game.html?category=math"      alt="Математика">
+        <area shape="rect" coords="0,80,800,160"  href="game.html?category=physics"   alt="Фізика">
+        <area shape="rect" coords="0,160,800,240" href="game.html?category=chemistry" alt="Хімія">
+        <area shape="rect" coords="0,240,800,320" href="game.html?category=it"        alt="Інформатика">
+      </map>
+    </section>
+
+    <section class="how">
+      <h2>Як це працює</h2>
+      <ol class="steps">
+        <li>
+          <img src="img/icon-question.svg" alt="" width="64" height="64">
+          <h3>Отримай питання</h3>
+          <p>Наприклад: «Назви хімічний елемент, який є металом».</p>
+        </li>
+        <li>
+          <img src="img/icon-timer.svg" alt="" width="64" height="64">
+          <h3>Відповідай за 20 секунд</h3>
+          <p>Зараховується будь-яка правильна відповідь.</p>
+        </li>
+        <li>
+          <img src="img/icon-depth.svg" alt="" width="64" height="64">
+          <h3>Рідкісна відповідь - глибше</h3>
+          <p>«Залізо» - 10 м, а «гафній» - 90 м.</p>
+        </li>
+      </ol>
+    </section>
+
+    <div class="two-columns">
+      <aside class="example">
+        <h2>Приклад питання</h2>
+        <p class="example-question">Назвіть мову програмування.</p>
+        <p>Найпопулярніша відповідь - <strong>Python</strong> (34% гравців).
+           А от за «Haskell» чи «Fortran» можна отримати набагато більше метрів.</p>
+        <a href="game.html" class="btn">Спробувати</a>
+      </aside>
+
+      <section id="leaders" class="leaders">
+        <h2>Топ-5 гравців</h2>
+        <table>
+          <caption>Рейтинг за загальною глибиною. <a href="/leaders">Уся таблиця</a></caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Гравець</th>
+              <th scope="col">Глибина</th>
+            </tr>
+          </thead>
+          <tbody id="top-leaders">
+            <tr><td colspan="3">Завантаження...</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="rules.html#about">Про проєкт</a>
+      <a href="files/pravyla.pdf" download>Правила (PDF)</a>
+      <a href="mailto:info@hlybyna.example">Контакти</a>
+      <p class="copy">© 2026 «Глибина». Навчальний проєкт</p>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" aria-label="Нагору">↑</a>
+</body>
+</html>

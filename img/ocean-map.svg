@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" font-family="Arial, sans-serif">
+  <rect y="0"   width="800" height="80" fill="#7FD3E0"/>
+  <rect y="80"  width="800" height="80" fill="#3FA7C0"/>
+  <rect y="160" width="800" height="80" fill="#1B6A8F"/>
+  <rect y="240" width="800" height="80" fill="#0B2545"/>
+  <g font-size="22" font-weight="bold" fill="#fff">
+    <text x="30" y="50" fill="#0B2545">Математика</text>
+    <text x="30" y="130">Фізика</text>
+    <text x="30" y="210">Хімія</text>
+    <text x="30" y="290">Інформатика</text>
+  </g>
+  <g font-size="16" fill="#fff" text-anchor="end">
+    <text x="770" y="48" fill="#0B2545">0 – 200 м</text>
+    <text x="770" y="128">200 – 1000 м</text>
+    <text x="770" y="208">1000 – 4000 м</text>
+    <text x="770" y="288">4000 м і глибше</text>
+  </g>
+</svg>
